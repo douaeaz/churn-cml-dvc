@@ -32,7 +32,7 @@ df.drop(columns=['RowNumber', 'CustomerId', 'Surname'], inplace=True)
 df.drop(index=df[df['Age'] > 80].index.tolist(), axis=0, inplace=True)
 
 
-X = df.drop(columns=['Exited'], axis=1)
+X = df.drop(columns='Exited')
 y = df['Exited']
 
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, shuffle=True, random_state=45, stratify=y)
